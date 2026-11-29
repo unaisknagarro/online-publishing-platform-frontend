@@ -25,7 +25,8 @@ export class ArticleDetail {
     private articleService: Article,
     private commentService: Comment) {
     const id = route.snapshot.params['id'];
-    this.articleService.getById(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(res => this.article = res);
-    //this.commentService.getComments(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(res => this.comments = res as CommentModel[]);
+    console.log('Article ID from route:', id);
+    this.articleService.getById(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(res => {this.article = res; console.log('Article data:', res) });
+    this.commentService.getComments(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(res => this.comments = res as CommentModel[]);
   }
 }

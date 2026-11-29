@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
   constructor(private http: HttpClient) {}
 
   getComments(articleId: string): Observable<CommentModel[]> {
-    return this.http.get<CommentModel[]>(`${environment.apiUrl}/comments/${articleId}`);
+    return this.http.get<CommentModel[]>(`${environment.apiUrl}/comments/${articleId}`, { params: { articleId } });
   }
 
   addComment(articleId: string, data: any) {

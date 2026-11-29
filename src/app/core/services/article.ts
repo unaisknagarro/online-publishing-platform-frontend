@@ -9,7 +9,7 @@ export class Article extends Api {
   }
 
   getById(id: string) {
-    return this.get(`/articles/${id}`);
+    return this.get(`/articles/${id}`, id);
   }
 
 

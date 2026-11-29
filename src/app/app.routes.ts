@@ -23,7 +23,7 @@ export const routes: Routes = [
     },
     {
         path: 'editor',
-        canActivate: [AuthGuard, RoleGuard(Roles.EDITOR)],
+        canActivate: [AuthGuard],
         loadComponent: () =>
             import('./pages/editor/editor')
                 .then(m => m.Editor)

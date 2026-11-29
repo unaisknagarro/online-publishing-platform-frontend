@@ -22,7 +22,9 @@ export const appConfig: ApplicationConfig = {
           ? window.location.origin
           : undefined,
           audience: environment.oauth0.audience
-      }
+      },
+      cacheLocation: 'localstorage',     // PERSIST SESSION
+      useRefreshTokens: true             // ENABLE REFRESH TOKEN ROTATION
     }),
     {
       provide: ENVIRONMENT_INITIALIZER,
@@ -36,6 +38,8 @@ export const appConfig: ApplicationConfig = {
             redirect_uri: environment.oauth0.domain,
             audience: environment.oauth0.audience
           },
+          cacheLocation: 'localstorage',     // PERSIST SESSION
+          useRefreshTokens: true             // ENABLE REFRESH TOKEN ROTATION
         });
       }
     },

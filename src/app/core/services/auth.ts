@@ -1,15 +1,14 @@
-import { inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 //import { Auth, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, signOut, user } from '@angular/fire/auth';
 import { AuthService as Auth0Service } from '@auth0/auth0-angular';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { environment } from '../../../environments/environment';
 
 const NAMESPACE = 'https://publishhub.com';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  //private auth0 = inject(Auth0Service, { optional: true });
-
 
   user$: Observable<any> = of(null);
   isAuthenticated$!: Observable<boolean>;
@@ -25,7 +24,12 @@ export class AuthService {
 
   login() {
     if (this.auth0) {
-      this.auth0.loginWithRedirect();
+      this.auth0.loginWithRedirect({
+        authorizationParams: {
+          prompt: 'consent',
+          audience: environment.oauth0.audience
+        }
+      });
     }
     return;
   }
